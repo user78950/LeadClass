@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#231942">
+  <title>리드클래스 — 학원 상담 전환 CRM</title>
+  <meta name="description" content="문의부터 체험수업, 등록까지 놓치지 않는 학원 상담 전환 CRM MVP">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="logo" data-view="dashboard" aria-label="대시보드로 이동"><span>LC</span><b>리드클래스</b></button>
+      <p class="side-label">WORKSPACE</p>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><i>⌂</i>오늘</button>
+        <button class="nav-item" data-view="pipeline"><i>◫</i>상담 파이프라인 <em id="leadBadge">8</em></button>
+        <button class="nav-item" data-view="analytics"><i>⌁</i>전환 분석</button>
+      </nav>
+      <p class="side-label">MANAGE</p>
+      <nav>
+        <a class="nav-item public-link" href="apply.html?source=CRM%20%EB%AF%B8%EB%A6%AC%EB%B3%B4%EA%B8%B0"><i>↗</i>공개 상담 신청 페이지</a>
+        <button class="nav-item muted" id="scheduleNav"><i>□</i>체험수업 일정</button>
+        <button class="nav-item muted" id="templateNav"><i>✦</i>메시지 템플릿</button>
+      </nav>
+      <div class="side-insight">
+        <span>이번 달 목표</span>
+        <strong><b id="goalNow">9</b> / 12명</strong>
+        <div class="mini-track"><i style="width:75%"></i></div>
+        <small>등록 3명이 더 필요해요</small>
+      </div>
+      <div class="account"><span>JH</span><div><b>재혁 원장님</b><small>브릿지 영어학원</small></div><button>···</button></div>
+    </aside>
+
+    <header class="mobile-head">
+      <button class="logo" data-view="dashboard"><span>LC</span><b>리드클래스</b></button>
+      <button class="avatar">JH</button>
+    </header>
+
+    <main>
+      <section class="view active" id="dashboardView">
+        <div class="page-head">
+          <div><p class="date-label" id="todayLabel"></p><h1>놓치면 안 되는 상담이<br><em>3건 있어요.</em></h1></div>
+          <button class="primary" data-open-modal>＋ 새 문의 등록</button>
+        </div>
+
+        <div class="metrics">
+          <article class="metric"><div><span>이번 달 신규 문의</span><b class="up">+18%</b></div><strong>24<small>명</small></strong><p>지난달보다 4명 증가</p></article>
+          <article class="metric accent"><div><span>등록 전환율</span><b class="up">+7.2%</b></div><strong id="metricConversion">42<small>%</small></strong><p>목표 전환율 45%</p></article>
+          <article class="metric"><div><span>체험 예정</span><b>이번 주</b></div><strong>6<small>명</small></strong><p>오늘 2명 · 내일 1명</p></article>
+          <article class="metric"><div><span>예상 신규 매출</span><b class="up">+3명</b></div><strong>243<small>만원</small></strong><p>현재 상담 단계 기준</p></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel focus-panel">
+            <div class="panel-head"><div><p class="eyebrow">TODAY'S FOLLOW-UP</p><h2>오늘 다시 연락할 학부모</h2></div><button class="text-btn" data-view="pipeline">전체 상담 보기</button></div>
+            <div id="followupList" class="followup-list"></div>
+          </section>
+
+          <aside class="panel funnel-panel">
+            <div class="panel-head"><div><p class="eyebrow">NOVEMBER</p><h2>이번 달 상담 흐름</h2></div></div>
+            <div class="funnel">
+              <div style="--w:100%;--c:#6c5ce7"><span>신규 문의</span><b>24</b></div>
+              <div style="--w:83%;--c:#8175e9"><span>상담 완료</span><b>20</b></div>
+              <div style="--w:63%;--c:#9b93ed"><span>체험수업</span><b>15</b></div>
+              <div style="--w:42%;--c:#c7f36b"><span>등록 완료</span><b>10</b></div>
+            </div>
+            <div class="funnel-note"><span>문의 → 등록</span><strong>41.7%</strong><small>업계 평균 대신 우리 학원의 전월과 비교해요</small></div>
+          </aside>
+        </div>
+
+        <section class="panel recent-panel">
+          <div class="panel-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>최근 상담</h2></div><div class="filter-pills"><button class="active">전체</button><button>신규</button><button>체험</button><button>등록</button></div></div>
+          <div class="lead-table" id="recentTable"></div>
+        </section>
+      </section>
+
+      <section class="view" id="pipelineView">
+        <div class="page-head compact-head"><div><p class="eyebrow">LEAD PIPELINE</p><h1>상담 파이프라인</h1><p>상담 단계를 바꾸고 다음 연락일을 놓치지 마세요.</p></div><button class="primary" data-open-modal>＋ 새 문의 등록</button></div>
+        <div class="toolbar"><div class="search"><span>⌕</span><input id="leadSearch" placeholder="학생 또는 학부모 검색"></div><select id="gradeFilter"><option value="all">전체 학년</option><option>초등</option><option>중등</option><option>고등</option></select><button class="secondary" id="resetDemo">예시 데이터 초기화</button></div>
+        <div class="kanban" id="kanban"></div>
+      </section>
+
+      <section class="view" id="analyticsView">
+        <div class="page-head compact-head"><div><p class="eyebrow">CONVERSION REPORT</p><h1>등록 전환 분석</h1><p>감이 아니라 상담 기록으로 다음 달 등록을 개선하세요.</p></div><button class="secondary" id="exportReport">리포트 인쇄</button></div>
+        <div class="analytics-grid">
+          <article class="panel chart-card wide">
+            <div class="panel-head"><div><p class="eyebrow">CONVERSION TREND</p><h2>최근 6개월 등록 전환율</h2></div><span class="good-chip">전월 대비 +7.2%</span></div>
+            <div class="chart-area"><div class="y-labels"><span>60%</span><span>40%</span><span>20%</span><span>0%</span></div><div class="line-chart"><svg viewBox="0 0 600 190" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c5ce7" stop-opacity=".26"/><stop offset="1" stop-color="#6c5ce7" stop-opacity="0"/></linearGradient></defs><path d="M0 135 C80 125 90 108 120 112 S205 95 240 103 S320 125 360 94 S430 82 480 74 S550 45 600 55 L600 190 L0 190Z" fill="url(#area)"/><path d="M0 135 C80 125 90 108 120 112 S205 95 240 103 S320 125 360 94 S430 82 480 74 S550 45 600 55" fill="none" stroke="#6c5ce7" stroke-width="5" stroke-linecap="round"/></svg><div class="x-labels"><span>6월</span><span>7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span></div></div></div>
+          </article>
+          <article class="panel chart-card"><div class="panel-head"><div><p class="eyebrow">SOURCE</p><h2>문의 유입 경로</h2></div></div><div class="donut-wrap"><div class="donut"><strong>24<small>명</small></strong></div><div class="legend"><div><i style="background:#6c5ce7"></i>지인 추천 <b>42%</b></div><div><i style="background:#c7f36b"></i>네이버 검색 <b>29%</b></div><div><i style="background:#ff9f6e"></i>블로그·광고 <b>17%</b></div><div><i style="background:#e2e4ea"></i>기타 <b>12%</b></div></div></div></article>
+          <article class="panel chart-card"><div class="panel-head"><div><p class="eyebrow">LOST REASONS</p><h2>미등록 사유</h2></div></div><div class="reason-bars"><div><span>수강료 부담</span><b style="--w:72%">5명</b></div><div><span>시간표 불일치</span><b style="--w:55%">4명</b></div><div><span>거리·통학</span><b style="--w:38%">3명</b></div><div><span>다른 학원 선택</span><b style="--w:25%">2명</b></div></div><p class="insight-copy"><b>제안:</b> 중등부 화·목 시간대 문의가 많지만 현재 반이 없습니다.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="active" data-view="dashboard"><span>⌂</span>오늘</button>
+      <button data-view="pipeline"><span>◫</span>상담</button>
+      <button data-open-modal><span>＋</span>새 문의</button>
+      <button data-view="analytics"><span>⌁</span>분석</button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="leadModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow">NEW INQUIRY</p><h2 id="modalTitle">새 문의 등록</h2></div><button class="close-modal" aria-label="닫기">×</button></div>
+      <form id="leadForm">
+        <div class="field-grid">
+          <label><span>학생 이름</span><input id="studentName" required placeholder="예: 김민준"></label>
+          <label><span>학년</span><select id="studentGrade"><option>초등 5학년</option><option>초등 6학년</option><option selected>중등 1학년</option><option>중등 2학년</option><option>중등 3학년</option><option>고등 1학년</option></select></label>
+          <label><span>학부모 이름</span><input id="parentName" required placeholder="예: 이수진"></label>
+          <label><span>연락처</span><input id="parentPhone" type="tel" inputmode="tel" maxlength="14" required placeholder="010-0000-0000"></label>
+          <label><span>관심 수업</span><select id="course"><option>중등 영어 정규반</option><option>초등 영어 기초반</option><option>고등 내신 대비반</option><option>1:1 레벨테스트</option></select></label>
+          <label><span>문의 경로</span><select id="source"><option>네이버 검색</option><option>지인 추천</option><option>블로그·광고</option><option>간판·전단</option></select></label>
+          <label class="full"><span>상담 메모</span><textarea id="leadMemo" rows="4" placeholder="현재 수준, 고민, 희망 시간 등을 적어두세요."></textarea></label>
+          <label><span>다음 연락일</span><input id="nextContact" type="date"></label>
+          <label><span>담당자</span><select><option>재혁 원장</option><option>김지은 실장</option></select></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary close-modal">취소</button><button class="primary" type="submit">문의 저장</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="leadDrawer" aria-hidden="true"><aside class="drawer"><button class="drawer-close" aria-label="닫기">×</button><div id="drawerContent"></div></aside></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
