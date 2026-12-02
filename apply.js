@@ -35,6 +35,7 @@ form.addEventListener("submit", event => {
     memo: [memo, `희망 연락 시간: ${contactTime}`].filter(Boolean).join(" · "),
     created: "방금 전",
     applicantType: values.get("applicantType"),
+    assignee: "미배정",
   };
 
   const pending = JSON.parse(localStorage.getItem("leadclass-public-inquiries") || "[]");
