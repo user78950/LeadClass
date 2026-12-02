@@ -79,6 +79,7 @@
       <section class="view" id="pipelineView">
         <div class="page-head compact-head"><div><p class="eyebrow">LEAD PIPELINE</p><h1>상담 파이프라인</h1><p>상담 단계를 바꾸고 다음 연락일을 놓치지 마세요.</p></div><button class="primary" data-open-modal>＋ 새 문의 등록</button></div>
         <div class="toolbar"><div class="search"><span>⌕</span><input id="leadSearch" placeholder="학생 또는 학부모 검색"></div><select id="gradeFilter"><option value="all">전체 학년</option><option>초등</option><option>중등</option><option>고등</option></select><button class="secondary" id="resetDemo">예시 데이터 초기화</button></div>
+        <div class="pipeline-filter" role="group" aria-label="상담 상태 필터"><button class="active" data-pipeline-filter="active">진행 중</button><button data-pipeline-filter="enrolled">등록 완료</button><button data-pipeline-filter="lost">미등록</button><button data-pipeline-filter="all">전체</button></div>
         <div class="kanban" id="kanban"></div>
       </section>
 
